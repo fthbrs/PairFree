@@ -21,7 +21,7 @@
    "eq": {
     "command": "000B",
     "master_gain_db": 0,
-    "user_range_db": 6,
+    "user_range_db": 12,
     "bands": [
      {
       "hz": 20,
@@ -531,7 +531,7 @@
    "eq": {
     "command": "000B",
     "master_gain_db": 0,
-    "user_range_db": 6,
+    "user_range_db": 12,
     "bands": [
      {
       "hz": 20,

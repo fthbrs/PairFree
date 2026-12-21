@@ -1746,7 +1746,7 @@
     <string name="preset_name_acoustic_1">Akustik 1</string>
     <string name="preset_name_acoustic_2">Akustik 2</string>
     <string name="preset_name_balanced">Dengeli</string>
-    <string name="preset_name_bass_boost">Bas güçlendirme</string>
+    <string name="preset_name_bass_boost">Bass +</string>
     <string name="preset_name_bass_booster">Bas güçlendirici</string>
     <string name="preset_name_bass_booster_1">Bas güçlendirici 1</string>
     <string name="preset_name_bass_booster_2">Bas güçlendirici 2</string>
@@ -1865,7 +1865,7 @@
     <string name="vendor_ultimate_sound">Üstün ses</string>
     <string name="vendor_vibrant">Canlı</string>
     <!-- OnePlus, SOUNDPEATS, Soundcore -->
-    <string name="vendor_classic">Klasik</string>
+    <string name="vendor_classic">Normal</string>
     <!-- OnePlus, Soundcore -->
     <string name="vendor_clear_vocals">Net Vokaller</string>
     <!-- Pixel Buds -->
@@ -1876,19 +1876,19 @@
     <string name="vendor_acg">ACG</string>
     <string name="vendor_ballad">Balad</string>
     <string name="vendor_bass_enhance">Basları güçlendirme</string>
-    <string name="vendor_bass_reduction">Bas azaltma</string>
+    <string name="vendor_bass_reduction">Bass -</string>
     <string name="vendor_bass_weakening">Bas azaltma</string>
     <string name="vendor_book_whisper">Kitap Fısıltısı</string>
-    <string name="vendor_classical_music">Klasik müzik</string>
+    <string name="vendor_classical_music">Klasik</string>
     <string name="vendor_folk">Halk</string>
     <string name="vendor_hifi">Hi-Fi</string>
     <string name="vendor_hightone_enhancement">Tizleri güçlendirme</string>
-    <string name="vendor_popular">Popüler</string>
+    <string name="vendor_popular">Pop</string>
     <string name="vendor_popularity">Popüler</string>
     <string name="vendor_qq_music_premium">QQ Müzik Premium</string>
-    <string name="vendor_rock_and_roll">Rock and Roll</string>
+    <string name="vendor_rock_and_roll">Rock</string>
     <string name="vendor_truefree_classic">TRUEFREE Klasik</string>
-    <string name="vendor_treble_enhancement">Tizleri güçlendirme</string>
+    <string name="vendor_treble_enhancement">Tiz +</string>
     <!-- SOUNDPEATS, Sennheiser -->
     <string name="vendor_hip_hop_2">Hip hop</string>
     <!-- Sennheiser, Skullcandy -->

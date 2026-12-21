@@ -85,10 +85,6 @@ internal fun SoundScreen(
     settings: List<SettingGroup> = emptyList(),
     onSetting: (SettingChange) -> Unit = {},
     unavailableNote: Int = R.string.eq_unavailable,
-    /** Opens the brand's hearing test, where PairFree has one for the model. */
-    onHearingTest: (() -> Unit)? = null,
-    /** Opens the A/B sound finder (PairFree's own), for earbuds with a custom curve. */
-    onFinder: (() -> Unit)? = null,
 ) {
     if (eq == null) {
         TabContent {
@@ -144,8 +140,6 @@ internal fun SoundScreen(
             if (eq.target.hasCustom) item { Chip(stringResource(R.string.eq_new), selected = false) { actions.startNew() } }
         }
         Label(stringResource(R.string.eq_on_earbuds, currentProfileName(eq)))
-        if (onHearingTest != null) AppButton(stringResource(R.string.hearing_test), onHearingTest, Modifier.fillMaxWidth())
-        if (onFinder != null) AppButton(stringResource(R.string.finder_open), onFinder, Modifier.fillMaxWidth())
         if (!eq.known) {
             val hint = if (eq.target.reportsEq) R.string.eq_reading else R.string.eq_unknown_hint
             Text(stringResource(hint), style = Look.type.small, color = Look.colors.secondaryText)

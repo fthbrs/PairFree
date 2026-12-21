@@ -126,10 +126,8 @@ internal fun ConnectedScreen(
 ) {
     var tab by rememberSaveable { mutableStateOf(startTab) }
     var fitTest by rememberSaveable { mutableStateOf(false) }
-    var hearingTest by rememberSaveable { mutableStateOf(false) }
     var sealCheck by rememberSaveable { mutableStateOf(false) }
     var sleepSounds by rememberSaveable { mutableStateOf(false) }
-    var finder by rememberSaveable { mutableStateOf(false) }
     val model = remember(device, state.firmware?.code, state.firmware?.text, state.supports(Command.BATTERY_RIGHT)) { modelOf(device, state) }
     if (sealCheck) {
         SealCheckScreen(onClose = { sealCheck = false })
@@ -144,54 +142,6 @@ internal fun ConnectedScreen(
         FitTestScreen(device, state, actions, onClose = { fitTest = false })
         return
     }
-    val oneplusTest = remember(device.address, state.firmware?.code, live) { actions.oneplusHearingTest() }
-    if (hearingTest && oneplusTest != null) {
-        // The test that was there when the screen opened stays until it closes; a new one mid-test would start its points over.
-        val running = remember { oneplusTest }
-        OneplusHearingTestScreen(running, actions::sendFrames, onClose = { hearingTest = false })
-        return
-    }
-    val ownHearing = Brands[device.brand].ownHearingTest(device)
-    val jblPersonifi = if (ownHearing is OwnHearingTest.Jbl) remember(device.address, state.firmware?.code, live) { actions.jblPersonifi() } else null
-    if (hearingTest && jblPersonifi != null) {
-        // As the Oneplus test: the hold on the channel that was there when the screen opened stays until it closes.
-        val host = remember { jblPersonifi }
-        JblPersonifiScreen(host, onClose = { hearingTest = false })
-        return
-    }
-    val soundcoreHearing = if (ownHearing is OwnHearingTest.Soundcore) remember(device.address, state.firmware?.code, live) { actions.soundcoreHearing() } else null
-    if (hearingTest && soundcoreHearing != null) {
-        // As the Oneplus test: the hold on the channel that was there when the screen opened stays until it closes.
-        val host = remember { soundcoreHearing }
-        SoundcoreHearingScreen(host, onClose = { hearingTest = false })
-        return
-    }
-    val soundcoreHearId5 = if (ownHearing is OwnHearingTest.SoundcoreHearId5) remember(device.address, state) { actions.soundcoreHearId5() } else null
-    if (hearingTest && soundcoreHearId5 != null) {
-        // As the Oneplus test: the hold on the channel that was there when the screen opened stays until it closes.
-        val host = remember { soundcoreHearId5 }
-        SoundcoreHearId5Screen(host, onClose = { hearingTest = false })
-        return
-    }
-    val qcyHearing = ownHearing as? OwnHearingTest.Qcy
-    if (hearingTest && qcyHearing != null) {
-        QcyPersonalScreen(qcyHearing.spec, actions::sendFrames, onClose = { hearingTest = false })
-        return
-    }
-    val samsungHearing = ownHearing is OwnHearingTest.Samsung
-    if (hearingTest && ownHearing is OwnHearingTest.Samsung) {
-        SamsungHearingTestScreen(ownHearing.legacy, actions::sendFrames, onClose = { hearingTest = false })
-        return
-    }
-    if (finder && eq != null && eq.target.hasCustom) {
-        EqFinderScreen(eq, eqActions, stringResource(R.string.finder_result), onClose = { finder = false })
-        return
-    }
-    val hearing = hearingTable(device, eq)
-    if (hearingTest && eq != null && hearing != null) {
-        HearingTestScreen(eq, hearing, (eq.target as? BandEqTarget)?.source is SoundpeatsBandEq, stringResource(R.string.hearing_test_result), eqActions::applyCurve, onClose = { hearingTest = false })
-        return
-    }
     Column(Modifier.fillMaxSize()) {
         Box(Modifier.weight(1f)) {
             when (tab) {
@@ -200,8 +150,6 @@ internal fun ConnectedScreen(
                 Tab.SOUND -> SoundScreen(
                     eq, eqActions, if (Brands[device.brand].offersRecording) actions::openCapture else null, settings, actions::changeSetting,
                     unavailableNote = Brands[device.brand].eqNote(device).text,
-                    onHearingTest = if (samsungHearing || qcyHearing != null || jblPersonifi != null || soundcoreHearing != null || soundcoreHearId5 != null || oneplusTest != null || hearing != null) ({ hearingTest = true }) else null,
-                    onFinder = if (eq != null && eq.target.hasCustom) ({ finder = true }) else null,
                 )
                 Tab.CONTROLS -> ControlsScreen(device, state, actions, touch, settings, model)
                 Tab.DEVICE -> DeviceScreen(device, state, model, actions, settings, status, { fitTest = true }, { sealCheck = true }, if (uploader != null) ({ sleepSounds = true }) else null, localSleep)
@@ -211,21 +159,6 @@ internal fun ConnectedScreen(
     }
 }
 
-/**
- * The hearing test PairFree runs for [device], where its brand's app has one that becomes an EQ PairFree can set: so far
- * SOUNDPEATS' (docs/soundpeats/PROTOCOL.md section 13), on the models whose EQ PairFree knows.
- */
-private fun hearingTable(device: Paired, eq: EqState?): HearingTable? = when {
-    eq == null -> null
-    device.brand == Brand.SOUNDPEATS && (eq.target as? BandEqTarget)?.source is SoundpeatsBandEq -> HearingTables.SOUNDPEATS
-    // Above the vendors' apps (owner, 2026-11-10): any earbuds with a custom curve of three bands or more can take the same phone-run test, with the
-    // SOUNDPEATS tone table and PairFree's own merge onto their bands (HearingEq.interpolated). Their apps' hearing tests (Samsung, Soundcore, JBL ...)
-    // are a different kind: see docs/FIT_AND_HEARING_TESTS.md.
-    eq.target.hasCustom && eq.layout.bands.size >= HEARING_MIN_BANDS -> HearingTables.SOUNDPEATS
-    else -> null
-}
-
-private const val HEARING_MIN_BANDS = 3
 
 /** The model's table entry, as its brand finds it from the name and what the earbuds have answered so far. */
 
@@ -322,7 +255,6 @@ private fun HomeScreen(
 
         if (state.supports(Command.ANC_MODE) && model?.code != "A3954") NoiseControl(state, actions)
         SettingGroups(settings, SettingTab.HOME, actions::changeSetting)
-        eq?.let { SoundCard(it, onOpenSound) }
         QuickSwitches(state, model, actions)
     }
 }
@@ -419,7 +351,6 @@ private fun QuickSwitches(state: EarbudState, model: Model?, actions: EarbudsAct
     val switches = listOf(
         Command.GAME_MODE to R.string.game_mode,
         Command.MULTIPOINT to R.string.two_devices,
-        Command.IN_EAR_DETECTION to R.string.in_ear_detection,
         Command.LDAC to R.string.ldac,
     ).filter { state.supports(it.first) }
     if (switches.isEmpty()) return
@@ -439,7 +370,6 @@ private fun QuickSwitches(state: EarbudState, model: Model?, actions: EarbudsAct
                         if (command == Command.LDAC) ldacDialog = true
                     }
                 }
-                if (row.size == 1) Spacer(Modifier.weight(1f))
             }
         }
     }
@@ -503,7 +433,7 @@ private fun TabBar(selected: Tab, onSelect: (Tab) -> Unit) {
                 .background(c.hairline),
         )
         Row(Modifier.fillMaxWidth()) {
-            for (tab in Tab.entries) {
+            for (tab in Tab.entries.filter { it == Tab.HOME || it == Tab.SOUND }) {
                 val on = tab == selected
                 Box(
                     Modifier

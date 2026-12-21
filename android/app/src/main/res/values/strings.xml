@@ -2004,7 +2004,7 @@
     <string name="preset_name_acoustic_1">Acoustic 1</string>
     <string name="preset_name_acoustic_2">Acoustic 2</string>
     <string name="preset_name_balanced">Balanced</string>
-    <string name="preset_name_bass_boost">Bass boost</string>
+    <string name="preset_name_bass_boost">Bass +</string>
     <string name="preset_name_bass_booster">Bass booster</string>
     <string name="preset_name_bass_booster_1">Bass booster 1</string>
     <string name="preset_name_bass_booster_2">Bass booster 2</string>
@@ -2020,7 +2020,7 @@
     <string name="preset_name_deep_2">Deep 2</string>
     <string name="preset_name_default">Default</string>
     <string name="preset_name_dynamic">Dynamic</string>
-    <string name="preset_name_electronic">Electronic</string>
+    <string name="preset_name_electronic">Elektronik</string>
     <string name="preset_name_electronic_1">Electronic 1</string>
     <string name="preset_name_electronic_2">Electronic 2</string>
     <string name="preset_name_hip_hop_1">Hip-Hop 1</string>
@@ -2153,7 +2153,7 @@
     <string name="vendor_ultimate_sound">Ultimate sound</string>
     <string name="vendor_vibrant">Vibrant</string>
     <!-- OnePlus, SOUNDPEATS, Soundcore -->
-    <string name="vendor_classic">Classic</string>
+    <string name="vendor_classic">Normal</string>
     <!-- OnePlus, Sony -->
     <string name="vendor_bright">Bright</string>
     <!-- OnePlus, Soundcore -->
@@ -2166,22 +2166,22 @@
     <string name="vendor_acg">ACG</string>
     <string name="vendor_ballad">Ballad</string>
     <string name="vendor_bass_enhance">Bass enhance</string>
-    <string name="vendor_bass_reduction">Bass reduction</string>
+    <string name="vendor_bass_reduction">Bass -</string>
     <string name="vendor_bass_weakening">Bass weakening</string>
     <string name="vendor_book_whisper">Book Whisper</string>
-    <string name="vendor_classical_music">Classical Music</string>
+    <string name="vendor_classical_music">Klasik</string>
     <string name="vendor_hifi">HIFI</string>
     <string name="vendor_hightone_enhancement">Hightone enhancement</string>
-    <string name="vendor_popular">Popular</string>
+    <string name="vendor_popular">Pop</string>
     <string name="vendor_popularity">Popularity</string>
     <string name="vendor_qq_music_premium">QQ Music Premium</string>
-    <string name="vendor_rock_and_roll">Rock&amp;roll</string>
+    <string name="vendor_rock_and_roll">Rock</string>
     <string name="vendor_truefree_classic">TRUEFREE Classic</string>
-    <string name="vendor_treble_enhancement">Treble enhancement</string>
+    <string name="vendor_treble_enhancement">Tiz +</string>
     <!-- SOUNDPEATS, Sennheiser -->
     <string name="vendor_hip_hop_2">Hip hop</string>
     <!-- SOUNDPEATS, TOZO -->
-    <string name="vendor_folk">Folk</string>
+    <string name="vendor_folk">Halk</string>
     <!-- Sennheiser, Skullcandy -->
     <string name="vendor_movie">Movie</string>
     <!-- Skullcandy -->

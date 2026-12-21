@@ -460,12 +460,17 @@ public class QcySession(
             ),
             group("ai_matrix", SettingTab.HOME, aiRows()),
             group("qcy_game", SettingTab.HOME, gameRows()),
+            group(
+                "other", SettingTab.HOME,
+                listOfNotNull(
+                    toggle(QcyItem.SLEEP_MODE, "sleep_mode").takeUnless { audioApp },
+                ),
+            ),
             group("qcy_btn_anc", SettingTab.DEVICE, btnAncRows()),
             group(
                 "other", SettingTab.DEVICE,
                 listOfNotNull(
                     // QCY Audio's own name for item 10 is touchEnable (TouchBTNVM), which a model with buttons has no use for: the two apps disagree, so no row.
-                    toggle(QcyItem.SLEEP_MODE, "sleep_mode").takeUnless { audioApp },
                     toggle(QcyItem.WIND_DETECTION, "wind_detection"),
                     toggle(QcyItem.LED_MODE, "led"),
                     toggle(QcyItem.POWER_SAVING, "power_saving"),
