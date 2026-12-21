@@ -95,16 +95,12 @@ private fun PermissionScreen(onResult: (Boolean) -> Unit) {
             .padding(24.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp, Alignment.CenterVertically),
     ) {
-        Text(stringResource(R.string.permission_title), style = Look.type.title)
-        Text(stringResource(R.string.permission_body), color = Look.colors.secondaryText)
         AppButton(
             stringResource(R.string.permission_allow),
             { launcher.launch(Manifest.permission.BLUETOOTH_CONNECT) },
             Modifier.fillMaxWidth(),
             primary = true,
         )
-        LanguageButton(Modifier.fillMaxWidth())
-        LookButton(Modifier.fillMaxWidth())
         if (denied) {
             Text(stringResource(R.string.permission_denied), color = Look.colors.secondaryText)
             AppButton(
@@ -141,33 +137,12 @@ private fun NotConnectedScreen(vm: AppViewModel, status: LinkStatus) {
         verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
         Image(
-            deviceArtPainter(R.drawable.device_h3_case),
+            deviceArtPainter(R.drawable.device_generic_case),
             contentDescription = null,
             modifier = Modifier
                 .align(Alignment.CenterHorizontally)
                 .size(width = 150.dp, height = 120.dp),
         )
-        Text(stringResource(R.string.connect_title), style = Look.type.title)
-        Text(stringResource(R.string.connect_hint), style = Look.type.small, color = Look.colors.secondaryText)
-        failure(status)?.let { message ->
-            Panel {
-                Text(message, color = Look.colors.destructive)
-                // What PairFree tried, for any brand, so a failure can be looked into (issue #3).
-                vm.connectionReport()?.let { report ->
-                    var copied by remember(status) { mutableStateOf(false) }
-                    val label = stringResource(R.string.copy_connection_report)
-                    AppButton(
-                        label,
-                        {
-                            context.getSystemService(ClipboardManager::class.java)?.setPrimaryClip(ClipData.newPlainText(label, report))
-                            copied = true
-                        },
-                        Modifier.fillMaxWidth(),
-                    )
-                    if (copied) Text(stringResource(R.string.connection_report_copied), style = Look.type.small, color = Look.colors.secondaryText)
-                }
-            }
-        }
         when {
             !bluetoothOn -> Text(stringResource(R.string.bluetooth_off))
             paired.isEmpty() -> Text(stringResource(R.string.no_paired))
@@ -186,20 +161,10 @@ private fun NotConnectedScreen(vm: AppViewModel, status: LinkStatus) {
                 }
             }
         }
-        if (bluetoothOn) MissingDevice(vm)
-        LanguageButton(Modifier.fillMaxWidth())
-        LookButton(Modifier.fillMaxWidth())
         AppButton(
             stringResource(R.string.bluetooth_settings),
             { context.startActivity(Intent(Settings.ACTION_BLUETOOTH_SETTINGS)) },
             Modifier.fillMaxWidth(),
-        )
-        Text(
-            stringResource(R.string.privacy_line),
-            Modifier.fillMaxWidth(),
-            style = Look.type.small,
-            color = Look.colors.label,
-            textAlign = TextAlign.Center,
         )
     }
 }

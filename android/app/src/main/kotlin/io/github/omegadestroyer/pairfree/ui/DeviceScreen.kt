@@ -67,10 +67,6 @@ internal fun DeviceScreen(
     TabContent {
         Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
             Text(shownName, style = Look.type.title)
-            state.firmware?.let {
-                Label(stringResource(R.string.firmware, it.version))
-                Label(it.text)
-            }
         }
         RenameSection(device, shownName) { shownName = it }
 
@@ -199,26 +195,7 @@ internal fun DeviceScreen(
 
         status?.let { StatusSection(it, actions) }
 
-        Panel {
-            Label(stringResource(R.string.maintenance))
-            AppButton(copyReport, { choosingReport = true }, Modifier.fillMaxWidth())
-            if (copied) Text(stringResource(R.string.report_copied), style = Look.type.small, color = c.secondaryText)
-            AppButton(stringResource(R.string.capture_open), actions::openCapture, Modifier.fillMaxWidth())
-            LanguageButton(Modifier.fillMaxWidth())
-            LookButton(Modifier.fillMaxWidth())
-            // Factory reset is known for SoundPEATS only so far.
-            if (Brands[device.brand].hasFactoryReset) {
-                AppButton(stringResource(R.string.factory_reset), { confirmReset = true }, Modifier.fillMaxWidth(), destructive = true)
-            }
-        }
 
-        Text(
-            stringResource(R.string.privacy_line),
-            Modifier.fillMaxWidth(),
-            style = Look.type.small,
-            color = c.label,
-            textAlign = TextAlign.Center,
-        )
     }
 
     when (picker) {
@@ -239,27 +216,6 @@ internal fun DeviceScreen(
             { picker = null },
         )
         null -> Unit
-    }
-    if (choosingReport) {
-        PickerDialog(
-            stringResource(R.string.report_detail),
-            listOf(ReportDetail.CONCISE, ReportDetail.MEDIUM, ReportDetail.FULL),
-            null,
-            { detail ->
-                stringResource(
-                    when (detail) {
-                        ReportDetail.CONCISE -> R.string.report_detail_concise
-                        ReportDetail.MEDIUM -> R.string.report_detail_medium
-                        ReportDetail.FULL -> R.string.report_detail_full
-                    },
-                )
-            },
-            { detail ->
-                clipboard?.setPrimaryClip(ClipData.newPlainText(copyReport, actions.deviceReport(detail)))
-                copied = true
-            },
-            { choosingReport = false },
-        )
     }
     if (ldacDialog) LdacPhoneDialog { ldacDialog = false }
     if (confirmReset) {

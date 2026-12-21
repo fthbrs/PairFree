@@ -546,14 +546,7 @@ enum class Controls {
 object Brands {
     val ALL: List<BrandSpec> by lazy {
         listOf(
-            SoundpeatsSpec, SoundcoreSpec, SamsungSpec, SonySpec, BoseSpec, JblSpec, AppleSpec, NothingSpec, PixelSpec,
-            QcySpec, OneMoreSpec, EarfunSpec, CambridgeSpec, OneplusSpec, SennheiserSpec, JabraSpec, SkullcandySpec, HuaweiSpec, BaseusSpec, DellSpec, FairbudsSpec, MoondropSpec,
-            YandexSpec, BeyerdynamicSpec,
-            TeufelSpec,
-            MotorolaSpec,
-            KzSpec,
-            XiaomiSpec,
-            TozoSpec,
+            SoundpeatsSpec, QcySpec,
         )
     }
 

@@ -166,14 +166,6 @@ class AppViewModel(app: Application) : AndroidViewModel(app), EarbudsActions, Ca
             return
         }
         if (ui.canNotify) StatusService.startIfWanted(app, device.address, fromBackground = false)
-        if (prompt && !statusSettings.asked(device.address)) {
-            statusSettings.markAsked(device.address)
-            _statusPrompt.value = when {
-                !ui.canNotify -> StatusPrompt.NOTIFICATIONS
-                !ui.linked -> StatusPrompt.LINK
-                else -> null
-            }
-        }
     }
 
     override fun chooseStatus(choice: StatusChoice) {
@@ -219,7 +211,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app), EarbudsActions, Ca
         }
     }
 
-    fun onStop() = hub.screens(visible = false)
+    fun onStop() { /* SLIM: keep channel open in background. */ }
 
     fun onPermissionResult(granted: Boolean) {
         _hasPermission.value = granted

@@ -119,13 +119,13 @@ android {
     compileSdk = 37
 
     defaultConfig {
-        applicationId = "io.github.omegadestroyer.pairfree"
+        applicationId = "io.github.omegadestroyer.pairfree.capsule3pro"
         // Android 12: BLUETOOTH_CONNECT is the only permission (docs/DESIGN.md).
         // Going lower would also need the old BLUETOOTH permission.
         minSdk = 31
         targetSdk = 37
         // x.y.z, and the code is x * 1,000,000 + y * 1,000 + z (tools/test_version.py checks it).
-        versionCode = 31000
+        versionCode = 31001
         versionName = "0.31.0"
         buildConfigField("String[]", "LANGUAGES", builtInLanguages.joinToString(prefix = "{", postfix = "}") { "\"$it\"" })
     }

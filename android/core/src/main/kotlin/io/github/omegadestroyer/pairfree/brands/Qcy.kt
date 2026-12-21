@@ -30,7 +30,8 @@ import kotlinx.io.IOException
 
 /** QCY (docs/qcy/PROTOCOL.md), and SOUNDPEATS' QCY-built models, which come here from [SoundpeatsSpec] with `soldAs`. */
 object QcySpec : BrandSpec(Brand.QCY) {
-    override val officialApp = "QCY"
+    override val officialApp = "QCY"
+
 
     override val rows get() = io.github.omegadestroyer.pairfree.rows.QcyRows.data
 
@@ -46,8 +47,8 @@ object QcySpec : BrandSpec(Brand.QCY) {
     override fun eqNote(device: Paired): EqNote = EqNote.QCY
 
     // QCY's model is known for sure from the advert's vendor id, once PairFree looks for it (docs/qcy/PROTOCOL.md).
-    override fun paired(address: String, name: String, uuids: List<String>): Paired =
-        Paired(address, name, Brand.QCY, model = QcyModels.fromName(name).singleOrNull()?.code)
+    override fun paired(address: String, name: String, uuids: List<String>): Paired? =
+        if (name.contains("capsule3", ignoreCase = true)) Paired(address, name, Brand.QCY, model = QcyModels.fromName(name).singleOrNull()?.code) else null
 
     /** By the vendor id the advert named, which the firmware line carries; before then, the name's. */
     override fun model(device: Paired, state: EarbudState): Model? =
