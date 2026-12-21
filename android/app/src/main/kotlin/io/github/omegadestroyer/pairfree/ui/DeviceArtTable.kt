@@ -8,6 +8,11 @@ internal val ART_BY_NAME: Map<String, DeviceArt> = mapOf(
     "soundpeats capsule3 pro" to DeviceArt(R.drawable.device_generic_bud, R.drawable.device_generic_case),
 )
 
+internal val ART_BY_CODE: Map<String, DeviceArt> = mapOf(
+    "QCYTS04" to DeviceArt(R.drawable.device_generic_bud, R.drawable.device_generic_case),
+    "SPTS04" to DeviceArt(R.drawable.device_generic_bud, R.drawable.device_generic_case),
+)
+
 /** For models without drawings of their own. */
 internal val GENERIC_ART: DeviceArt = DeviceArt(R.drawable.device_generic_bud, R.drawable.device_generic_case)
 internal val GENERIC_HEADPHONES_ART: DeviceArt = DeviceArt(R.drawable.device_generic_headphones_bud, null)
