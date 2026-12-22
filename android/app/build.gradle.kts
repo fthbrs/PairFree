@@ -125,8 +125,8 @@ android {
         minSdk = 31
         targetSdk = 37
         // x.y.z, and the code is x * 1,000,000 + y * 1,000 + z (tools/test_version.py checks it).
-        versionCode = 31001
-        versionName = "0.31.0"
+        versionCode = 31002
+        versionName = "0.31.1"
         buildConfigField("String[]", "LANGUAGES", builtInLanguages.joinToString(prefix = "{", postfix = "}") { "\"$it\"" })
     }
 

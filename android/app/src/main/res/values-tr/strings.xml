@@ -147,6 +147,15 @@
     <string name="khz">%1$s kHz</string>
     <string name="db">%1$s dB</string>
     <string name="preamp">Ön yükseltme</string>
+    <string name="eq_frequency">Frekans</string>
+    <string name="eq_hz_unit">Hz</string>
+    <string name="eq_frequency_range">%1$d-%2$d Hz; yanındaki bantların arasında.</string>
+    <string name="eq_q">Q</string>
+    <string name="eq_q_about">Q bir bantın ne kadar geniş olduğunu belirler. Düşük Q geniş bir ses aralığını nazikçe değiştirir. Yüksek Q bantın frekansı çevresindeki dar bir aralığı değiştirir; sert bir ton gibi tek bir şeyi öne çıkarmak için kullanılır. Grafikteki gölgeli kısım bantın yaklaşık olarak nerede etki ettiğini gösterir. Bir modelin standart sesi bu bantlar üzerine kuruluysa bandı taşımak veya Q değerini değiştirmek standart sesin o kısmını da birlikte taşır. Değişikliğin beklediğin sonucu verdiğini kulakla kontrol et.</string>
+    <string name="eq_band_covers">Çoğunlukla %1$s ile %2$s arasında etki eder.</string>
+    <string name="eq_reset_bands">Frekans ve Q sıfırlama</string>
+    <string name="eq_default_value">Varsayılan: %1$s</string>
+    <string name="eq_use_default">Varsayılanı kullan</string>
     <string name="eq_save">Profili kaydet</string>
     <string name="eq_name_hint">İsim</string>
     <string name="save">Kaydet</string>

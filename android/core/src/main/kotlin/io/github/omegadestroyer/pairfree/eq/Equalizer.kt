@@ -238,6 +238,11 @@ class Equalizer(
 
     private var address: String? = null
 
+    /** Unsaved edits made on a profile (Stock above all: its stored gains are every band at 0, so returning to it used to wipe the curve). Kept per profile, beside the setting, so switching away and back brings the edits back. */
+    private data class Draft(val gains: List<Double>, val tune: List<EqBandTune>?)
+
+    private val drafts = mutableMapOf<String, Draft>()
+
     /** The profile the EQ of the earbuds at [address] is on: the open EQ's, else the one this phone last set (null if none). */
     fun profileOf(address: String): String? =
         if (this.address == address) _state.value?.selected?.id else try {
@@ -262,6 +267,7 @@ class Equalizer(
         if (model == null || layout == null || target == null) {
             keepRestore()
             this.address = null
+            drafts.clear()
             _state.value = null
             return
         }
@@ -269,6 +275,8 @@ class Equalizer(
         keepRestore()
         pending?.cancel()
         this.address = address
+        drafts.clear()
+        drafts.putAll(loadDrafts(address, layout))
         val zeros = List(layout.bands.size) { 0.0 }
         val saved = loadSetting(address, layout)
         _state.value = EqState(
@@ -359,8 +367,19 @@ class Equalizer(
 
     override fun select(profile: EqProfile) {
         val s = _state.value ?: return
+        rememberDraft(s)
         // A preset keeps the last user gains in the setting, so New and edits start from them.
-        apply(if (profile.preset != null) s.setting.copy(profileId = profile.id) else s.setting.copy(profileId = profile.id, gains = profile.gains, tune = profile.tune))
+        // Stock and saved profiles come back with the edits made on them since: without this,
+        // going from an edited Stock to a preset and back reset every band to 0.
+        // Tapping the profile already on show instead goes back to its stored gains, clearing its draft.
+        val setting = when {
+            profile.preset != null -> s.setting.copy(profileId = profile.id)
+            profile.id == s.setting.profileId -> s.setting.copy(profileId = profile.id, gains = profile.gains, tune = profile.tune)
+            else -> drafts[profile.id]?.let { draft ->
+                s.setting.copy(profileId = profile.id, gains = draft.gains, tune = draft.tune)
+            } ?: s.setting.copy(profileId = profile.id, gains = profile.gains, tune = profile.tune)
+        }
+        apply(setting)
     }
 
     override fun startNew() {
@@ -409,11 +428,13 @@ class Equalizer(
     override fun save(name: String) {
         val s = _state.value ?: return
         if (s.preset != null) return
+        rememberDraft(s)
         val clean = name.trim().take(MAX_NAME)
         if (clean.isEmpty()) return
         val profile = EqProfile(EqProfile.USER + clean, clean, s.setting.gains, tune = s.setting.tune)
         val profiles = s.profiles.filter { it.id != profile.id } + profile
         _state.value = s.copy(profiles = profiles, setting = s.setting.copy(profileId = profile.id))
+        drafts.remove(profile.id)
         storeProfiles(s.model.code, profiles)
         storeSetting()
     }
@@ -437,9 +458,11 @@ class Equalizer(
     override fun delete(profile: EqProfile) {
         val s = _state.value ?: return
         if (profile.builtIn) return
+        rememberDraft(s)
         val profiles = s.profiles.filter { it.id != profile.id }
         val setting = if (s.setting.profileId == profile.id) s.setting.copy(profileId = null) else s.setting
         _state.value = s.copy(profiles = profiles, setting = setting)
+        drafts.remove(profile.id)
         storeProfiles(s.model.code, profiles)
         storeSetting()
     }
@@ -498,9 +521,24 @@ class Equalizer(
         }
     }
 
+    /** Remembers [s]'s gains and band moves as its basis profile's unsaved edits, or forgets them once they match that profile again. Presets cannot be edited, so they hold no draft. */
+    private fun rememberDraft(s: EqState) {
+        val id = s.setting.profileId ?: return
+        val basis = s.profiles.firstOrNull { it.id == id } ?: return
+        if (basis.preset != null) return
+        if (s.setting.gains == basis.gains && s.setting.tune == basis.tune) {
+            drafts.remove(id)
+        } else if (s.setting.gains.size == s.layout.bands.size) {
+            drafts[id] = Draft(s.setting.gains, s.setting.tune)
+        }
+    }
+
     private fun apply(setting: EqSetting) {
         val s = _state.value ?: return
-        _state.value = s.copy(setting = setting, known = true)
+        rememberDraft(s)
+        val next = s.copy(setting = setting, known = true)
+        _state.value = next
+        rememberDraft(next)
         storeSetting()
         // A change made while the setting waited to go back replaces it: the change itself goes out.
         restoring = null
@@ -546,6 +584,18 @@ class Equalizer(
         null
     }
 
+    private fun loadDrafts(address: String, layout: EqLayout): Map<String, Draft> = try {
+        val o = Stored.objectOf(prefs.get(KEY_DRAFTS + address) ?: return emptyMap())
+        o.entries.mapNotNull { (id, element) ->
+            val draft = element as? JsonObject ?: return@mapNotNull null
+            val gains = draft.array("gains").doubles()
+            if (id.startsWith(EqProfile.PRESET) || gains.size != layout.bands.size) null
+            else id to Draft(gains, storedTune(draft, layout))
+        }.toMap()
+    } catch (_: IllegalArgumentException) {
+        emptyMap()
+    }
+
     /** Stores the setting, once this phone has sent one; until then there is nothing to put back. */
     private fun storeSetting() {
         val a = address ?: return
@@ -557,6 +607,20 @@ class Equalizer(
             setting.tune?.let { putTune(it) }
         }
         prefs.put(KEY_SETTING + a, o.toString())
+        prefs.put(
+            KEY_DRAFTS + a,
+            buildJsonObject {
+                for ((id, draft) in drafts) {
+                    put(
+                        id,
+                        buildJsonObject {
+                            put("gains", JsonArray(draft.gains.map(Stored::number)))
+                            draft.tune?.let { putTune(it) }
+                        },
+                    )
+                }
+            }.toString(),
+        )
     }
 
     private fun JsonObjectBuilder.putTune(tune: List<EqBandTune>) {
@@ -608,6 +672,7 @@ class Equalizer(
         private const val MAX_NAME = 24
         private const val KEY_PROFILES = "eq_profiles_"
         private const val KEY_SETTING = "eq_setting_"
+        private const val KEY_DRAFTS = "eq_drafts_"
 
         /** Stock, the base curve alone (the earbuds' own tuning) where [target] has one, then the model's presets. */
         fun builtIns(layout: EqLayout, target: EqTarget): List<EqProfile> {
