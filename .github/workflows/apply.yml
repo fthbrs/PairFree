@@ -1,0 +1,21 @@
+name: Duzeltmeleri uygula
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Zip icindeki dosyalari yerine koy
+        run: |
+          unzip -o pairfree-duzeltmeler-uygulandi.zip
+          rm -f duzeltme-pairfree-duzeltmeler.patch duzeltme-README.txt
+      - name: Kaydet ve gonder
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet || git commit -m "EQ duzeltmeleri: draft koruma + TR stringler + surum 31002"
+          git push
