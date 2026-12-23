@@ -23,6 +23,13 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.Canvas
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Stroke
+import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
@@ -193,13 +200,25 @@ private fun HomeScreen(
     val art = remember(state.firmware?.code, device.name, form) { deviceArt(state.firmware?.code, device.name, form) }
     TabContent {
         // Model name and connection state, and a button to switch earbuds.
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        Box(Modifier.fillMaxWidth()) {
+            Column(
+                Modifier.fillMaxWidth().padding(horizontal = 64.dp),
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.spacedBy(6.dp),
+            ) {
+                // Case drawing on top, name centred under it, link state in blue capitals.
+                art.case?.let { caseDrawing ->
+                    Image(
+                        deviceArtPainter(caseDrawing),
+                        contentDescription = null,
+                        modifier = Modifier.fillMaxWidth().height(72.dp),
+                    )
+                }
                 Text(device.shownName, style = Look.type.title)
                 val link = stringResource(if (live) R.string.connected else R.string.reconnecting)
-                Label(link, color = if (live) Look.colors.label else Look.colors.accent)
+                Label(link.uppercase(), color = if (live) Look.colors.accent else Look.colors.label)
             }
-            AppButton(stringResource(R.string.switch_earbuds), actions::switchEarbuds)
+            AppButton(stringResource(R.string.switch_earbuds), actions::switchEarbuds, Modifier.align(Alignment.TopEnd))
         }
 
         // The phone is not playing through these earbuds: offer to make it (issue #48).
@@ -270,7 +289,8 @@ private data class Battery(@StringRes val label: Int, val reading: BatteryLevel?
 @Composable
 private fun BatteryItem(battery: Battery, modifier: Modifier = Modifier) = Reading {
     Column(modifier, horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(6.dp)) {
-        if (battery.drawing != null) {
+        // The case drawing sits in the header; here only its label and level, in the same space.
+        if (battery.drawing != null && battery.label != R.string.case_label) {
             Image(
                 deviceArtPainter(battery.drawing),
                 contentDescription = null,
@@ -279,17 +299,35 @@ private fun BatteryItem(battery: Battery, modifier: Modifier = Modifier) = Readi
                     .height(52.dp)
                     .graphicsLayer(scaleX = if (battery.mirrored) -1f else 1f),
             )
+        } else if (battery.label == R.string.case_label) {
+            Spacer(Modifier.height(52.dp))
         }
-        Label(stringResource(battery.label))
+        Label(stringResource(battery.label).uppercase())
         val reading = battery.reading
         val level = reading?.level
         if (reading == null || level == null || reading.isPercent) {
             val percent = reading?.percent
             Text(
-                percent?.let { stringResource(R.string.percent, it) } ?: stringResource(R.string.unknown),
+                percent?.let { "%$it" } ?: stringResource(R.string.unknown),
                 style = Look.type.bigNumber,
             )
-            LevelBar(percent)
+            Box(
+                Modifier
+                    .fillMaxWidth()
+                    .height(8.dp)
+                    .clip(RoundedCornerShape(4.dp))
+                    .background(Look.colors.hairline),
+            ) {
+                if (percent != null && percent > 0) {
+                    Box(
+                        Modifier
+                            .fillMaxHeight()
+                            .fillMaxWidth(percent.coerceIn(0, 100) / 100f)
+                            .clip(RoundedCornerShape(4.dp))
+                            .background(Brush.horizontalGradient(listOf(Look.colors.accent, Color(0xFF12B5A5)))),
+                    )
+                }
+            }
         } else {
             // The bars take the place of the number, as tall as it, so a row that mixes them lines up.
             val bars = pluralStringResource(R.plurals.battery_bars, reading.levels, level, reading.levels)
@@ -317,6 +355,75 @@ private enum class NoiseMode(val key: String, @StringRes val title: Int) {
     val value: Int get() = numberOf(Command.ANC_MODE, key)
 }
 
+/** Noise modes as connected circles: the selected one filled, the others raised. */
+@Composable
+private fun NoiseModeRow(modes: List<NoiseMode>, mode: NoiseMode?, onMode: (NoiseMode) -> Unit) {
+    Box(Modifier.fillMaxWidth()) {
+        Box(
+            Modifier
+                .align(Alignment.Center)
+                .fillMaxWidth()
+                .padding(horizontal = 44.dp)
+                .height(2.dp)
+                .background(Look.colors.hairline),
+        )
+        Row(Modifier.fillMaxWidth()) {
+            for (m in modes) {
+                val on = m == mode
+                Column(
+                    Modifier
+                        .weight(1f)
+                        .selectable(selected = on, role = Role.Tab) { onMode(m) },
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                ) {
+                    Box(
+                        Modifier
+                            .size(56.dp)
+                            .clip(RoundedCornerShape(28.dp))
+                            .background(if (on) Look.colors.accent else Look.colors.raised),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        NoiseGlyph(m, if (on) Look.colors.onAccent else Look.colors.secondaryText)
+                    }
+                    Spacer(Modifier.height(6.dp))
+                    Text(
+                        if (m == NoiseMode.OFF) "Normal" else stringResource(m.title),
+                        style = Look.type.small,
+                        color = if (on) Look.colors.accent else Look.colors.secondaryText,
+                        textAlign = androidx.compose.ui.text.style.TextAlign.Center,
+                    )
+                }
+            }
+        }
+    }
+}
+
+/** The glyph inside a noise circle: a slashed circle, waves in, waves out. */
+@Composable
+private fun NoiseGlyph(mode: NoiseMode, color: Color) {
+    Canvas(Modifier.size(28.dp)) {
+        val w = size.width
+        val h = size.height
+        val stroke = Stroke(width = 3.dp.toPx(), cap = StrokeCap.Round)
+        when (mode) {
+            NoiseMode.OFF -> {
+                drawCircle(color, radius = w * 0.32f, center = center, style = stroke)
+                drawLine(color, Offset(w * 0.30f, h * 0.70f), Offset(w * 0.70f, h * 0.30f), strokeWidth = 3.dp.toPx(), cap = StrokeCap.Round)
+            }
+            NoiseMode.CANCELLING -> {
+                drawCircle(color, radius = w * 0.09f, center = Offset(w * 0.28f, h / 2))
+                drawArc(color, startAngle = -55f, sweepAngle = 110f, useCenter = false, topLeft = Offset(w * 0.30f, h * 0.32f), size = Size(w * 0.30f, h * 0.36f), style = stroke)
+                drawArc(color, startAngle = -55f, sweepAngle = 110f, useCenter = false, topLeft = Offset(w * 0.38f, h * 0.22f), size = Size(w * 0.46f, h * 0.56f), style = stroke)
+            }
+            NoiseMode.TRANSPARENCY -> {
+                drawArc(color, startAngle = 125f, sweepAngle = 110f, useCenter = false, topLeft = Offset(w * 0.30f, h * 0.32f), size = Size(w * 0.30f, h * 0.36f), style = stroke)
+                drawArc(color, startAngle = 125f, sweepAngle = 110f, useCenter = false, topLeft = Offset(w * 0.20f, h * 0.22f), size = Size(w * 0.46f, h * 0.56f), style = stroke)
+                drawCircle(color, radius = w * 0.09f, center = Offset(w * 0.72f, h / 2))
+            }
+        }
+    }
+}
+
 /**
  * Off, Cancelling, Transparency. Under Cancelling, the scenes the earbuds report; under
  * Transparency, the levels they report. Modes outside these three select nothing.
@@ -333,7 +440,7 @@ private fun NoiseControl(state: EarbudState, actions: EarbudsActions) {
     val choices = levels?.let(state::levels).orEmpty()
     Panel {
         Label(stringResource(R.string.noise_control))
-        Segmented(modes, mode, { if (it == NoiseMode.OFF) "Normal" else stringResource(it.title) }, { actions.set(Command.ANC_MODE, it.value) })
+        NoiseModeRow(modes, mode) { actions.set(Command.ANC_MODE, it.value) }
         if (levels != null && choices.isNotEmpty()) {
             Label(stringResource(if (levels == Command.ANC_LEVEL) R.string.scene else R.string.transparency_level))
             Segmented(
@@ -472,9 +579,10 @@ private fun TabBar(selected: Tab, onSelect: (Tab) -> Unit) {
                             .height(2.dp)
                             .background(if (on) c.accent else Color.Transparent),
                     )
-                    Label(
-                        stringResource(tab.title),
+                    Text(
+                        stringResource(tab.title).uppercase(),
                         Modifier.padding(vertical = 16.dp),
+                        style = Look.type.label,
                         color = if (on) c.accent else c.label,
                     )
                 }
