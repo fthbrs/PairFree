@@ -90,7 +90,7 @@ data class LookSpec(
 object Looks {
     val ALL: List<LookSpec> = BUILT_IN_LOOKS
 
-    const val DEFAULT = "studio"
+    const val DEFAULT = "acik-sade"
     private const val PREFS = "pairfree"
     private const val KEY = "look"
 
