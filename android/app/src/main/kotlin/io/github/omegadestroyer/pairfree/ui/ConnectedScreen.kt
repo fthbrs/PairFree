@@ -331,7 +331,7 @@ private fun NoiseControl(state: EarbudState, actions: EarbudsActions) {
     val choices = levels?.let(state::levels).orEmpty()
     Panel {
         Label(stringResource(R.string.noise_control))
-        Segmented(modes, mode, { stringResource(it.title) }, { actions.set(Command.ANC_MODE, it.value) })
+        Segmented(modes, mode, { if (it == NoiseMode.OFF) "Normal" else stringResource(it.title) }, { actions.set(Command.ANC_MODE, it.value) })
         if (levels != null && choices.isNotEmpty()) {
             Label(stringResource(if (levels == Command.ANC_LEVEL) R.string.scene else R.string.transparency_level))
             Segmented(
