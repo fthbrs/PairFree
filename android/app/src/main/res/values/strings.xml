@@ -22,7 +22,7 @@
     <string name="look_studio_light">Studio Light</string>
     <string name="look_material_you">Material You</string>
     <string name="look_sketchbook">Sketchbook</string>
-    <string name="look_acik_sade">Açık Sade</string>
+    <string name="look_acik_sade">AÃ§Ä±k Sade</string>
     <!-- Home tab, when PairFree can reach the earbuds' settings but the phone is not playing sound through them (issue #48). -->
     <string name="sound_link_title">This phone is not playing through these earbuds</string>
     <string name="sound_link_connected">They are connected, but Android is sending sound somewhere else.</string>
@@ -40,7 +40,7 @@
     <string name="connect_title">Connect your earbuds</string>
     <string name="connect_hint">Pick your earbuds. Close the official app (PeatsAudio, Soundcore) first: only one app can hold the controls.</string>
     <string name="connect">Connect</string>
-    <string name="connecting">Connecting…</string>
+    <string name="connecting">Connectingâ¦</string>
     <!-- Desktop apps only (Windows, macOS): the Android app does not show it. -->
     <string name="try_again">Try again</string>
     <string name="desktop_settings">Settings</string>
@@ -77,12 +77,12 @@
     <string name="failed_no_scan_permission">To reach %1$s, PairFree has to look for it nearby over Bluetooth, which needs your permission to find nearby devices. PairFree never uses that for your location.</string>
 
     <string name="connected">Connected</string>
-    <string name="reconnecting">Reconnecting…</string>
+    <string name="reconnecting">Reconnectingâ¦</string>
     <string name="disconnected">Disconnected</string>
     <string name="firmware">Firmware %1$s</string>
     <string name="switch_earbuds">Switch</string>
-    <string name="reading">Reading the earbuds…</string>
-    <string name="waiting_pairing">Waiting for the earbuds to finish pairing…</string>
+    <string name="reading">Reading the earbudsâ¦</string>
+    <string name="waiting_pairing">Waiting for the earbuds to finish pairingâ¦</string>
     <string name="battery">Battery</string>
     <string name="left">Left</string>
     <string name="right">Right</string>
@@ -94,12 +94,13 @@
         <item quantity="one">%1$d of %2$d bar</item>
         <item quantity="other">%1$d of %2$d bars</item>
     </plurals>
-    <string name="unknown">—</string>
+    <string name="unknown">â</string>
 
     <string name="tab_home">Home</string>
     <string name="tab_sound">Sound</string>
     <string name="tab_controls">Controls</string>
     <string name="tab_device">Device</string>
+    <string name="tab_about">Hakkında</string>
 
     <string name="on">On</string>
     <string name="off">Off</string>
@@ -149,7 +150,7 @@
     <string name="eq_new_unsaved">New, not saved</string>
     <string name="eq_on_earbuds">On the earbuds: %1$s</string>
     <string name="eq_unknown">Not known yet</string>
-    <string name="eq_reading">Reading the EQ from the earbuds…</string>
+    <string name="eq_reading">Reading the EQ from the earbudsâ¦</string>
     <string name="eq_unknown_hint">These earbuds cannot report their EQ, and this phone has not set one on them yet. Pick a profile or move a band to set it.</string>
     <string name="eq_preset_fixed_no_stock">Presets are fixed curves. Pick New or one of your own profiles to set bands one by one.</string>
     <string name="eq_preset_fixed">Presets are fixed curves. Pick Stock, New or one of your own profiles to set bands one by one.</string>
@@ -356,14 +357,14 @@
     <string name="shutdown_never">Never</string>
     <string name="shutdown_minutes">After %1$d min</string>
     <string name="language_en" translatable="false">English</string>
-    <string name="language_zh" translatable="false">中文</string>
+    <string name="language_zh" translatable="false">ä¸­æ</string>
     <string name="language_de" translatable="false">Deutsch</string>
-    <string name="language_ja" translatable="false">日本語</string>
-    <string name="language_fr" translatable="false">Français</string>
-    <string name="language_es" translatable="false">Español</string>
-    <string name="language_fa" translatable="false">فارسی</string>
+    <string name="language_ja" translatable="false">æ¥æ¬èª</string>
+    <string name="language_fr" translatable="false">FranÃ§ais</string>
+    <string name="language_es" translatable="false">EspaÃ±ol</string>
+    <string name="language_fa" translatable="false">ÙØ§Ø±Ø³Û</string>
     <string name="language_it" translatable="false">Italiano</string>
-    <string name="language_ko" translatable="false">한국어</string>
+    <string name="language_ko" translatable="false">íêµ­ì´</string>
     <string name="find_earbuds">Find my earbuds</string>
     <string name="find_warning">Take the earbuds out of your ears first. The beep is loud.</string>
     <string name="beep">Beep %1$s</string>
@@ -647,7 +648,7 @@
     <string name="personifi_right">right</string>
     <string name="personifi_hold">Press and hold</string>
     <string name="personifi_listen">Hold while you can hear the tone, and let go as soon as it has faded away.</string>
-    <string name="personifi_waiting">Getting the earbuds ready for this tone…</string>
+    <string name="personifi_waiting">Getting the earbuds ready for this toneâ¦</string>
     <string name="personifi_volume_off">The phone\'s media volume is at 0. Turn it up to a level you can listen at comfortably, then start; PairFree does not change it, as JBL\'s own app does not.</string>
     <string name="personifi_short">That was too short to count. Press again and hold until the tone has faded away.</string>
     <string name="personifi1_intro">PersoniFi on the Club One: a soft pulsing tone plays in one ear and you turn it down until you can barely hear it, then go on. There are nine pitches for each ear, the left ear first. Find a quiet place, wear the headphones and stop any music or video first. PairFree sets the phone\'s media volume to 60 percent for the test and puts it back after, and sets the headphones\' own output for each tone, as JBL\'s app does. The result is a sound profile of up to four bands.</string>
@@ -703,7 +704,7 @@
     <string name="setting_jbl_fit_noise">Noise level, left and right</string>
     <string name="setting_group_auracast">Auracast listening</string>
     <string name="setting_jbl_auracast_scan">Look for broadcasts</string>
-    <string name="setting_jbl_auracast_scanning">Looking…</string>
+    <string name="setting_jbl_auracast_scanning">Lookingâ¦</string>
     <string name="setting_jbl_auracast_add">Listen to a broadcast</string>
     <string name="setting_jbl_auracast_code">Broadcast password</string>
     <string name="setting_jbl_auracast_source">Listening to</string>
@@ -728,7 +729,7 @@
     <string name="setting_jbl_canal_result">Ear canal test</string>
     <string name="setting_jbl_canal_done">Done</string>
     <string name="setting_jbl_canal_failed">Failed</string>
-    <string name="setting_jbl_testing">Testing…</string>
+    <string name="setting_jbl_testing">Testingâ¦</string>
     <string name="setting_jbl_ear_tips">Ear tips</string>
     <string name="setting_jbl_ear_tips_note">Select the ear tips you are using for the best sound.</string>
     <string name="setting_jbl_tips_open">Open</string>
@@ -754,17 +755,17 @@
     <string name="setting_jbl_case_page_audio_source">Page on the case: Audio source</string>
     <string name="setting_jbl_lang_english">English</string>
     <string name="setting_jbl_lang_dutch">Nederlands</string>
-    <string name="setting_jbl_lang_french">Français</string>
+    <string name="setting_jbl_lang_french">FranÃ§ais</string>
     <string name="setting_jbl_lang_german">Deutsch</string>
     <string name="setting_jbl_lang_italian">Italiano</string>
-    <string name="setting_jbl_lang_japanese">日本語</string>
-    <string name="setting_jbl_lang_korean">한국어</string>
-    <string name="setting_jbl_lang_portuguese">Português</string>
-    <string name="setting_jbl_lang_russian">Русский</string>
-    <string name="setting_jbl_lang_chinese_simplified">简体中文</string>
-    <string name="setting_jbl_lang_spanish">Español</string>
-    <string name="setting_jbl_lang_thai">ไทย</string>
-    <string name="setting_jbl_lang_vietnamese">Tiếng Việt</string>
+    <string name="setting_jbl_lang_japanese">æ¥æ¬èª</string>
+    <string name="setting_jbl_lang_korean">íêµ­ì´</string>
+    <string name="setting_jbl_lang_portuguese">PortuguÃªs</string>
+    <string name="setting_jbl_lang_russian">Ð ÑÑÑÐºÐ¸Ð¹</string>
+    <string name="setting_jbl_lang_chinese_simplified">ç®ä½ä¸­æ</string>
+    <string name="setting_jbl_lang_spanish">EspaÃ±ol</string>
+    <string name="setting_jbl_lang_thai">à¹à¸à¸¢</string>
+    <string name="setting_jbl_lang_vietnamese">Tiáº¿ng Viá»t</string>
     <string name="setting_jbl_spatial">3D spatial sound</string>
     <string name="setting_jbl_music">Music</string>
     <string name="setting_jbl_movie">Movie</string>
@@ -1068,8 +1069,8 @@
     <string name="status_link">Link PairFree to these earbuds</string>
     <string name="status_channel">Earbuds status</string>
     <string name="status_channel_description">The battery and noise control of the connected earbuds.</string>
-    <string name="status_connecting">Connecting…</string>
-    <string name="status_reconnecting">Reconnecting…</string>
+    <string name="status_connecting">Connectingâ¦</string>
+    <string name="status_reconnecting">Reconnectingâ¦</string>
     <string name="status_connected">Connected</string>
     <string name="status_noise_button">Noise: %1$s</string>
     <string name="status_noise_description">Noise control: %1$s. Tap for the next mode.</string>
@@ -1104,7 +1105,7 @@
     <string name="missing_device_none">Every paired device is already in the list. If yours is missing, pair it in Android\'s Bluetooth settings first.</string>
     <string name="scan_renamed_hint">Paired your earbuds under a name of your own? PairFree can look for their Bluetooth adverts, as their own app does, to tell which model they are. This needs permission to find nearby devices; PairFree never uses it for your location.</string>
     <string name="scan_renamed">Find renamed earbuds by scanning</string>
-    <string name="scan_renamed_scanning">Looking nearby…</string>
+    <string name="scan_renamed_scanning">Looking nearbyâ¦</string>
     <string name="scan_renamed_found">Found. Your earbuds are in the list now. Turn them on and keep them near the phone if one is still missing.</string>
     <string name="scan_renamed_none">Nothing found. Take the earbuds out of the case, keep them near the phone and try again. If it still fails, copy what Android says about the device and paste it into a new issue.</string>
     <string name="scan_renamed_failed">The scan could not run. Check that Bluetooth is on.</string>
@@ -1466,7 +1467,7 @@
     <string name="setting_bgm_effect">Background music effect</string>
     <string name="setting_bgm_small">My room</string>
     <string name="setting_bgm_medium">Living room</string>
-    <string name="setting_bgm_large">Café</string>
+    <string name="setting_bgm_large">CafÃ©</string>
     <string name="setting_voice_guidance_volume">Voice guidance volume</string>
     <string name="setting_touch_panel">Touch sensor control panel</string>
     <string name="setting_wide_area_tap">Wide area tap</string>
@@ -1530,15 +1531,15 @@
     <string name="widget_caption_toggle">Setting</string>
     <string name="widget_profile_missing">Removed</string>
     <string name="widget_channel">Widget actions</string>
-    <string name="widget_working">Changing %1$s…</string>
-    <string name="widget_syncing">Reading your earbuds…</string>
+    <string name="widget_working">Changing %1$sâ¦</string>
+    <string name="widget_syncing">Reading your earbudsâ¦</string>
     <string name="widget_title">Widget buttons</string>
     <string name="widget_needs_permission">PairFree needs the Bluetooth permission first. Open PairFree to allow it.</string>
     <string name="widget_open_app">Open PairFree</string>
     <string name="widget_no_earbuds">No supported earbuds are paired with this phone.</string>
     <string name="widget_connect_once">Some choices appear after these earbuds have connected to PairFree once.</string>
     <string name="widget_nothing_to_offer">PairFree has nothing to put on a widget button for these earbuds.</string>
-    <string name="widget_size_hint">A 1×1 widget shows the first button; wider widgets show more of the first row, and two rows show the second.</string>
+    <string name="widget_size_hint">A 1Ã1 widget shows the first button; wider widgets show more of the first row, and two rows show the second.</string>
     <string name="widget_follows_hint">The widget shows the buttons of whichever of these earbuds is connected.</string>
     <string name="widget_not_set_up">Not set up</string>
     <string name="widget_buttons_set">Buttons set: %1$d</string>
@@ -1559,7 +1560,7 @@
     <!-- Cambridge Audio's legacy Melomania (its rows; the Melomania app's wording where it has one) -->
     <string name="eq_cambridge">Choose a preset below to start adjusting the five gain bands. The Melomania app gives the bands no frequencies (it labels them Bass, Mid-Range and Treble), so no curve is drawn.</string>
     <string name="setting_ca_eq">Equalizer</string>
-    <string name="setting_ca_eq_note">Gain values start from the selected preset. A custom curve already on the earbuds is unknown until you choose a preset here. Changes use the earbuds’ custom EQ mode. The vendor app’s three saved slots are stored on that phone.</string>
+    <string name="setting_ca_eq_note">Gain values start from the selected preset. A custom curve already on the earbuds is unknown until you choose a preset here. Changes use the earbudsâ custom EQ mode. The vendor appâs three saved slots are stored on that phone.</string>
     <string name="setting_ca_codec_note">Language and codec changes require both earbuds. A codec preference changes what the earbuds offer; Android chooses the active codec. Changing it may reconnect the earbuds.</string>
     <string name="setting_ca_ambient_level">Ambient sound level</string>
     <string name="setting_ca_preset">Preset</string>
@@ -1658,7 +1659,7 @@
     <string name="sc_hearing_title">HearID hearing test</string>
     <string name="sc_hearing_intro">This is Soundcore\'s hearing test, done the way its app does it. Sit somewhere quiet with both earbuds in. Your phone plays tones into one ear at a time, with media volume turned up to the top (it is put back afterwards); the tones themselves are very quiet. Say each time whether you can hear one. PairFree has not been checked against Soundcore\'s app on real earbuds, and this is not a medical test.</string>
     <string name="sc_hearing_no_output">Connect the earbuds for audio first: the tones must not come out of the phone\'s speaker.</string>
-    <string name="sc_hearing_wait">Getting the earbuds ready…</string>
+    <string name="sc_hearing_wait">Getting the earbuds readyâ¦</string>
     <string name="sc_hearing_question">Can you hear the tone?</string>
     <string name="sc_hearing_intro_both">This is Soundcore\'s HearID hearing test, done the way its app does it. Sit somewhere quiet with both earbuds or the headphones on. Your phone plays quiet beeps into both ears, with media volume turned up to the top (it is put back afterwards). Set each of the eight tones to where you can only just hear it. PairFree has not been checked against Soundcore\'s app on real earbuds, and this is not a medical test.</string>
     <string name="sc_hearing_tone_both">Tone %1$d of %2$d</string>
@@ -1727,8 +1728,8 @@
     <string name="setting_sc_neck_history">Read the posture history</string>
     <string name="setting_sc_neck_clear">Clear the posture history</string>
     <string name="setting_sc_neck_clear_body">The earbuds delete the posture counts they have stored. They cannot be brought back.</string>
-    <string name="setting_sc_neck_tilt_front">Time tilted 20° or more, front to back</string>
-    <string name="setting_sc_neck_tilt_side">Time tilted 20° or more, sideways</string>
+    <string name="setting_sc_neck_tilt_front">Time tilted 20Â° or more, front to back</string>
+    <string name="setting_sc_neck_tilt_side">Time tilted 20Â° or more, sideways</string>
     <string name="setting_sc_neck_angle">Neck angle now</string>
     <string name="setting_sc_anc_sensor">Noise sensor enhancement</string>
     <string name="setting_sc_voice_wake">Wake the AI chat by voice</string>
@@ -1764,7 +1765,7 @@
     <string name="setting_sc_tests_note">Wear detection: put the headphones on a table with the sensor clean and run the first step, then wear them and run the second. Personal noise cancelling: wear both earbuds somewhere quiet and stay still.</string>
     <string name="setting_sc_calibrate_table">Calibrate: headphones on a table</string>
     <string name="setting_sc_calibrate_worn">Calibrate: wearing the headphones</string>
-    <string name="setting_sc_calibrating">Calibrating…</string>
+    <string name="setting_sc_calibrating">Calibratingâ¦</string>
     <string name="setting_sc_calibrate_table_result">Step on the table</string>
     <string name="setting_sc_calibrate_worn_result">Step while worn</string>
     <string name="setting_sc_personal_anc">Fit noise cancelling to my ears</string>
@@ -1966,7 +1967,7 @@
     <string name="sleep_upload_open">Send a sound to the earbuds</string>
     <string name="sleep_upload_intro">Pick an audio file. PairFree cuts it to 60 seconds, makes it mono, converts it the way the Soundcore app does and sends it to the earbuds over their second Bluetooth channel. Keep the phone near the earbuds and charge them first.</string>
     <string name="sleep_upload_warning_title">Not tried on real earbuds</string>
-    <string name="sleep_upload_warning">This was built from the Soundcore app’s code and checked only against a simulated earbud. Nobody has tried it on a Sleep A30. It uses the same transfer the earbuds use for updates, and PairFree makes up the sound’s ID itself, because the Soundcore app takes it from Soundcore’s server. The earbuds may refuse the sound, or the sound slot may need to be set up again in the Soundcore app. If something goes wrong, tell us in the project’s issues.</string>
+    <string name="sleep_upload_warning">This was built from the Soundcore appâs code and checked only against a simulated earbud. Nobody has tried it on a Sleep A30. It uses the same transfer the earbuds use for updates, and PairFree makes up the soundâs ID itself, because the Soundcore app takes it from Soundcoreâs server. The earbuds may refuse the sound, or the sound slot may need to be set up again in the Soundcore app. If something goes wrong, tell us in the projectâs issues.</string>
     <string name="sleep_upload_understood">I understand, and want to try it</string>
     <string name="sleep_upload_sound">Sound</string>
     <string name="sleep_upload_pick">Choose an audio file</string>
@@ -1977,16 +1978,16 @@
     <string name="sleep_upload_quality_note">Uses 32 kHz instead of 16 kHz. The file is the same size at the same bit rate, but the Soundcore app only does this for some of its own sounds.</string>
     <string name="sleep_upload_start">Send to the earbuds</string>
     <string name="sleep_upload_confirm_title">Send this sound?</string>
-    <string name="sleep_upload_confirm">PairFree will replace sound %2$d on the earbuds with \“%1$s\”. This is experimental and was never tried on a Sleep A30. Keep the phone near the earbuds until it is done.</string>
+    <string name="sleep_upload_confirm">PairFree will replace sound %2$d on the earbuds with \â%1$s\â. This is experimental and was never tried on a Sleep A30. Keep the phone near the earbuds until it is done.</string>
     <string name="sleep_upload_confirm_yes">Send</string>
-    <string name="sleep_upload_preparing">Preparing the sound…</string>
-    <string name="sleep_upload_connecting">Opening the earbuds’ sound channel…</string>
+    <string name="sleep_upload_preparing">Preparing the soundâ¦</string>
+    <string name="sleep_upload_connecting">Opening the earbudsâ sound channelâ¦</string>
     <string name="sleep_upload_sending">Sending: %1$d%%</string>
     <string name="sleep_upload_done">Sent: %1$d s of sound. Switch the earbuds to their local mode (Device tab) to play it.</string>
     <string name="sleep_upload_clipped">The sound was longer than 60 seconds, so it was cut.</string>
     <string name="sleep_upload_slot_holds">Sound %1$d: %2$s</string>
     <string name="sleep_upload_slot_unknown">not sent from PairFree</string>
-    <string name="sleep_upload_already">“%1$s” is already on the earbuds in sound %2$d, so nothing was sent.</string>
+    <string name="sleep_upload_already">â%1$sâ is already on the earbuds in sound %2$d, so nothing was sent.</string>
     <string name="sleep_upload_already_note">PairFree remembers what it sent. If you changed the sound with the Soundcore app since, send it again.</string>
     <string name="sleep_upload_send_anyway">Send it again anyway</string>
     <string name="sleep_upload_catalogue">Sounds sent before</string>
@@ -1997,7 +1998,7 @@
     <string name="sleep_upload_entry_forget">Remove</string>
     <string name="sleep_upload_next">If the earbuds do not play it, the Soundcore app may be needed to select the sound.</string>
     <string name="sleep_upload_failed">The sound was not sent: %1$s</string>
-    <string name="sleep_upload_failed_next">Nothing else changes on the earbuds. Try again, and if it keeps failing please report it in the project’s issues with the text above.</string>
+    <string name="sleep_upload_failed_next">Nothing else changes on the earbuds. Try again, and if it keeps failing please report it in the projectâs issues with the text above.</string>
 
     <!-- BEGIN EQ PRESET NAMES: generated by tools/gen_vendor_strings.py. In this English file, do not edit by hand. -->
     <!-- Names PairFree gives the vendors' presets. Translate these. -->
@@ -2709,7 +2710,7 @@
     <string name="setting_moondrop_prompt_volume">Prompt tone volume</string>
     <string name="setting_moondrop_head_tracking">Head tracking</string>
     <string name="setting_moondrop_head_fixed">Fixed</string>
-    <string name="setting_moondrop_head_30">30° tracking</string>
+    <string name="setting_moondrop_head_30">30Â° tracking</string>
     <string name="setting_moondrop_head_full">Full angle tracking</string>
     <string name="setting_moondrop_upload">Add a sound (MP3)</string>
     <string name="setting_moondrop_upload_status">Last upload</string>
@@ -2723,7 +2724,7 @@
     <string name="setting_moondrop_upload_failed">The upload failed (the file must be an MP3)</string>
     <string name="setting_moondrop_replace_target">Replace a sound</string>
     <string name="setting_moondrop_replace_upload">Replace it with an MP3</string>
-    <string name="setting_moondrop_replace_body">The sound “%1$s” on the earbuds will be overwritten by the MP3 you pick next, and its old contents cannot be restored. Continue?</string>
+    <string name="setting_moondrop_replace_body">The sound â%1$sâ on the earbuds will be overwritten by the MP3 you pick next, and its old contents cannot be restored. Continue?</string>
     <string name="setting_moondrop_replace_confirm">Choose it</string>
     <string name="setting_moondrop_sleep_playing">White noise</string>
     <string name="setting_moondrop_sleep_volume">White noise volume</string>
@@ -2805,7 +2806,7 @@
     <string name="setting_dell_create_eq_confirm">Create Custom 1 on this device using the current curve?</string>
     <string name="setting_dell_eq_save_slot">Device slot</string>
     <string name="setting_dell_eq_save_status">Device save</string>
-    <string name="setting_dell_eq_saving">Saving…</string>
+    <string name="setting_dell_eq_saving">Savingâ¦</string>
     <string name="setting_dell_eq_saved">Saved</string>
     <string name="setting_dell_eq_save_failed">Save could not be verified</string>
     <string name="setting_dell_eq_preview_note">Live edits apply until you change presets or restart the device.</string>
@@ -2885,7 +2886,7 @@
     <string name="motorola_note_conversation_awareness">Lower media volume and background noise when you start speaking with other people</string>
     <string name="motorola_note_conversation_timeout">How long transparency remains active once your own voice is detected.</string>
     <string name="motorola_note_dual_connection">Allows to connect to a second device</string>
-    <string name="motorola_note_find">To protect your hearing, don’t use this feature while wearing your earbuds</string>
+    <string name="motorola_note_find">To protect your hearing, donât use this feature while wearing your earbuds</string>
     <string name="motorola_note_hi_res">Play audio in high resolution</string>
     <string name="motorola_note_in_ear_detection">Automatically play audio when earbuds are in and pause when removed.</string>
     <string name="motorola_note_le_audio">Switching to LE Audio... Please wait about 10 seconds. Please turn off LE Audio to enable this feature.</string>
@@ -3021,9 +3022,9 @@
     <string name="setting_by_gaming">Gaming Mode</string>
     <string name="setting_by_gaming_mode">Gaming Mode</string>
     <string name="setting_by_german">German</string>
-    <string name="setting_by_gesture">%1$s · %2$s</string>
+    <string name="setting_by_gesture">%1$s Â· %2$s</string>
     <string name="setting_by_gesture_join">%1$s / %2$s</string>
-    <string name="setting_by_gesture_state">%1$s · %2$s (%3$s)</string>
+    <string name="setting_by_gesture_state">%1$s Â· %2$s (%3$s)</string>
     <string name="setting_by_head_tracking">Dolby Head Tracking</string>
     <string name="setting_by_high">high</string>
     <string name="setting_by_hold">Hold 2s</string>
@@ -3132,7 +3133,7 @@
     <string name="setting_by_volume_up">Volume Up</string>
     <string name="setting_by_vp_anc">ANC Mode</string>
     <string name="setting_by_vp_battery">Battery level</string>
-    <string name="setting_by_vp_bluetooth">Bluetooth® connection</string>
+    <string name="setting_by_vp_bluetooth">BluetoothÂ® connection</string>
     <string name="setting_by_vp_codec">Audio Codec</string>
     <string name="setting_by_vp_power">Power on/off</string>
     <string name="setting_by_wear_anc">Auto ANC On/Off</string>
