@@ -76,6 +76,7 @@ internal enum class Tab(@StringRes val title: Int) {
     SOUND(R.string.tab_sound),
     CONTROLS(R.string.tab_controls),
     DEVICE(R.string.tab_device),
+    ABOUT(R.string.tab_about),
 }
 
 /** The tabs for connected earbuds. [live] is false while the channel is being reopened; the last state stays. */
@@ -153,6 +154,7 @@ internal fun ConnectedScreen(
                 )
                 Tab.CONTROLS -> ControlsScreen(device, state, actions, touch, settings, model)
                 Tab.DEVICE -> DeviceScreen(device, state, model, actions, settings, status, { fitTest = true }, { sealCheck = true }, if (uploader != null) ({ sleepSounds = true }) else null, localSleep)
+                Tab.ABOUT -> AboutScreen()
             }
         }
         TabBar(tab) { tab = it }
@@ -422,6 +424,27 @@ private fun SwitchTile(
  * Each tab is a Box so it takes the height of its label: a weighted spacer here would stretch
  * the bar over the whole screen.
  */
+private val aboutJokes = listOf(
+    "Adam kulaklık almış. Satıcı: “Pil ömrü 4 saat.” Adam: “Olmaz, benim sohbetim 6 saat sürüyor, yarıda kesilir.” 😂",
+    "Kulaklığın teki kaybolunca öbürü “artık solo çalışırım” dedi. O gün tek kulaklık konseri başladı. 😂",
+    "Otobüste kulaklıkla müzik dinleyen adam durağı kaçırdı. Şoför sordu: “Niye inmedin?” Adam: “Şarkı güzeldi, durak bekleyiversin.” 😂",
+    "Tek kulaklıkla şarkı dinlerken telefon çaldı. Karşı taraf sordu: “Sesim geliyor mu?” Dedim ki: yarısı geliyor. 😂",
+    "Gece uyku modunda müzik açtım, kulaklık benden önce uyudu. Sabah ikimiz de pil gibi bitmiştik. 😂"
+)
+
+/** Hakkinda sekmesi: sadece komik fikralar. */
+@Composable
+private fun AboutScreen() {
+    var index by remember { mutableStateOf(0) }
+    TabContent {
+        Panel {
+            Label("Günün Fıkrası")
+            Text(aboutJokes[index])
+        }
+        AppButton("Başka fıkra 😂", { index = (index + 1) % aboutJokes.size }, primary = true)
+    }
+}
+
 @Composable
 private fun TabBar(selected: Tab, onSelect: (Tab) -> Unit) {
     val c = Look.colors
@@ -433,7 +456,7 @@ private fun TabBar(selected: Tab, onSelect: (Tab) -> Unit) {
                 .background(c.hairline),
         )
         Row(Modifier.fillMaxWidth()) {
-            for (tab in Tab.entries.filter { it == Tab.HOME || it == Tab.SOUND }) {
+            for (tab in Tab.entries.filter { it == Tab.HOME || it == Tab.SOUND || it == Tab.ABOUT }) {
                 val on = tab == selected
                 Box(
                     Modifier
