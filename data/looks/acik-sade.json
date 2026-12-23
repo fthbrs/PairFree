@@ -1,0 +1,37 @@
+{
+  "_about": "Acik Sade: light and clean like the Samsung Buds app. Off-white background, white panels, one blue accent, soft grey-blue device art. Nunito/Fredoka type, rounded corners. Contrast of every text role on background/panel/raised is at least 4.5:1 (checked by tools/test_looks.py) - the greys and the blue are a touch darker than in the mockup so the test passes.",
+  "name": "Açık Sade",
+  "order": 6,
+  "light": {
+    "background": "#F7F7F8",
+    "panel": "#FFFFFF",
+    "raised": "#EFF1F4",
+    "hairline": "#E1E5EA",
+    "text": "#14181D",
+    "secondary_text": "#5B6572",
+    "label": "#475467",
+    "accent": "#0A5CD6",
+    "on_accent": "#FFFFFF",
+    "destructive": "#B42318",
+    "outline": "#C9D3DF",
+    "shadow": "#DDE3EA",
+    "art_fill": "#E3E9F2",
+    "art_accent": "#0A5CD6"
+  },
+  "type": {
+    "text": "nunito",
+    "headings": "fredoka",
+    "numbers": "nunito",
+    "label_caps": false
+  },
+  "shape": {
+    "hairline": 1,
+    "corner": 20,
+    "small_corner": 12,
+    "panel_border": true
+  },
+  "art": {
+    "style": "line",
+    "stroke": 1.2
+  }
+}
