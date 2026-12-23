@@ -22,6 +22,7 @@
     <string name="look_studio_light">Studio Light</string>
     <string name="look_material_you">Material You</string>
     <string name="look_sketchbook">Sketchbook</string>
+    <string name="look_acik_sade">Açık Sade</string>
     <!-- Home tab, when PairFree can reach the earbuds' settings but the phone is not playing sound through them (issue #48). -->
     <string name="sound_link_title">This phone is not playing through these earbuds</string>
     <string name="sound_link_connected">They are connected, but Android is sending sound somewhere else.</string>
