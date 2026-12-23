@@ -66,7 +66,11 @@ data class Paired(
     val alias: String? = null,
 ) {
     /** What the screens call the device. Identification and reports keep [name], the device's own. */
-    val shownName: String get() = alias ?: name
+    val shownName: String get() {
+        val raw = alias ?: name
+        val stripped = if (raw.startsWith("SOUNDPEATS ", ignoreCase = true)) raw.substring(11) else raw
+        return if (stripped == "Capsule3 Pro") "Capsule 3 Pro" else stripped
+    }
 }
 
 sealed interface LinkStatus {
