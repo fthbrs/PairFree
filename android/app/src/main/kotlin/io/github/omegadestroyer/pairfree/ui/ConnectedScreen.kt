@@ -199,26 +199,18 @@ private fun HomeScreen(
     val form = model?.form ?: Form.EARBUDS
     val art = remember(state.firmware?.code, device.name, form) { deviceArt(state.firmware?.code, device.name, form) }
     TabContent {
-        // Model name and connection state, and a button to switch earbuds.
+        // Model name and connection state.
         Box(Modifier.fillMaxWidth()) {
             Column(
                 Modifier.fillMaxWidth().padding(horizontal = 48.dp),
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.spacedBy(6.dp),
             ) {
-                // Case drawing on top, name centred under it, link state in blue capitals.
-                art.case?.let { caseDrawing ->
-                    Image(
-                        deviceArtPainter(caseDrawing),
-                        contentDescription = null,
-                        modifier = Modifier.fillMaxWidth().height(128.dp),
-                    )
-                }
+                // Name centred, link state in blue capitals.
                 Text(device.shownName, style = Look.type.title)
                 val link = stringResource(if (live) R.string.connected else R.string.reconnecting)
                 Label(link.uppercase(), color = if (live) Look.colors.accent else Look.colors.label)
             }
-            AppButton(stringResource(R.string.switch_earbuds), actions::switchEarbuds, Modifier.align(Alignment.TopEnd))
         }
 
         // The phone is not playing through these earbuds: offer to make it (issue #48).
@@ -289,8 +281,7 @@ private data class Battery(@StringRes val label: Int, val reading: BatteryLevel?
 @Composable
 private fun BatteryItem(battery: Battery, modifier: Modifier = Modifier) = Reading {
     Column(modifier, horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(6.dp)) {
-        // The case drawing sits in the header; here only its label and level, in the same space.
-        if (battery.drawing != null && battery.label != R.string.case_label) {
+        if (battery.drawing != null) {
             Image(
                 deviceArtPainter(battery.drawing),
                 contentDescription = null,
@@ -299,8 +290,6 @@ private fun BatteryItem(battery: Battery, modifier: Modifier = Modifier) = Readi
                     .height(52.dp)
                     .graphicsLayer(scaleX = if (battery.mirrored) -1f else 1f),
             )
-        } else if (battery.label == R.string.case_label) {
-            Spacer(Modifier.height(52.dp))
         }
         Label(stringResource(battery.label).uppercase())
         val reading = battery.reading
