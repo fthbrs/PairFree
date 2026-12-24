@@ -202,7 +202,7 @@ private fun HomeScreen(
         // Model name and connection state, and a button to switch earbuds.
         Box(Modifier.fillMaxWidth()) {
             Column(
-                Modifier.fillMaxWidth().padding(horizontal = 64.dp),
+                Modifier.fillMaxWidth().padding(horizontal = 48.dp),
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.spacedBy(6.dp),
             ) {
@@ -211,7 +211,7 @@ private fun HomeScreen(
                     Image(
                         deviceArtPainter(caseDrawing),
                         contentDescription = null,
-                        modifier = Modifier.fillMaxWidth().height(72.dp),
+                        modifier = Modifier.fillMaxWidth().height(128.dp),
                     )
                 }
                 Text(device.shownName, style = Look.type.title)
