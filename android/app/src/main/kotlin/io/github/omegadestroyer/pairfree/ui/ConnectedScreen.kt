@@ -502,7 +502,7 @@ private fun SwitchTile(
     Column(
         modifier
             .fillMaxHeight()
-            .surface(shape, c.panel, if (on && !blocked) c.accent else c.outline, raised = !blocked)
+            .surface(shape, c.panel, null, raised = !blocked)
             .toggleable(value = on, enabled = !blocked, role = Role.Switch) {
                 actions.set(command, if (it) 1 else 0)
                 if (it) onTurnedOn()
