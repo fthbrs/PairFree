@@ -361,9 +361,9 @@ private fun NoiseModeRow(modes: List<NoiseMode>, mode: NoiseMode?, onMode: (Nois
     Box(Modifier.fillMaxWidth()) {
         Box(
             Modifier
-                .align(Alignment.Center)
+                .align(Alignment.TopCenter)
                 .fillMaxWidth()
-                .padding(horizontal = 44.dp)
+                .padding(start = 44.dp, top = 27.dp, end = 44.dp)
                 .height(2.dp)
                 .background(Look.colors.hairline),
         )
@@ -502,7 +502,7 @@ private fun SwitchTile(
     Column(
         modifier
             .fillMaxHeight()
-            .surface(shape, c.raised, if (on && !blocked) c.accent else c.outline, raised = !blocked)
+            .surface(shape, c.panel, if (on && !blocked) c.accent else c.outline, raised = !blocked)
             .toggleable(value = on, enabled = !blocked, role = Role.Switch) {
                 actions.set(command, if (it) 1 else 0)
                 if (it) onTurnedOn()
